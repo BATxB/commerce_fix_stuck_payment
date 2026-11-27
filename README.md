@@ -7,5 +7,6 @@ I only remembered about it when @SAH62 posted his patch this evening.
 This worked great for the non-profit, your mileage may vary.
 
 As of this posting, it has been working on Commerce 3.3.14 and Drupal 11.4.12
+(11-27-26 - modified log entry mechanism to hopefully fix NULL entry issue in dblog)
 
 Free to use and modify, I wouldn't mind credit, but don't really care about that.
