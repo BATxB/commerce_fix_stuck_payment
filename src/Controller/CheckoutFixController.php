@@ -20,10 +20,10 @@ class CheckoutFixController extends CheckoutController {
     $order_id = $order ? $order->id() : 'N/A';
 
     $logger = \Drupal::logger('commerce_fix_stuck_payment');
-    $logger->info('CheckoutFix triggered for Order @id at step: @step', [
-      '@id' => $order_id,
-      '@step' => $step_id,
-    ]);
+$logger->info('CheckoutFix triggered for Order @id at step: @step', [
+  '@id' => (string) ($order_id ?? 'UNKNOWN'),
+  '@step' => (string) ($step_id ?? 'UNKNOWN'),
+]);
 
     // Target ONLY the information step. 
     // Removing 'review' ensures we don't kill the token when the user is about to pay.
