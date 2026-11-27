@@ -41,28 +41,32 @@ $logger->info('CheckoutFix triggered for Order @id at step: @step', [
             $payment_method->delete();
             
             $logger->notice('Deleted stale payment method @mid for Order @oid at step @step', [
-              '@mid' => $method_id,
-              '@oid' => $order_id,
-              '@step' => $step_id,
+              '@mid' => (string) ($method_id ?? 'UNKNOWN'),
+              '@oid' => (string) ($order_id ?? 'UNKNOWN'),
+              '@step' => (string) ($step_id ?? 'UNKNOWN'),
             ]);
           }
-          
+
           $order->set('payment_method', NULL);
           $order->save();
-          $logger->info('Order @oid payment_method field cleared and saved.', ['@oid' => $order_id]);
+          $logger->info('Order @oid payment_method field cleared and saved.', [
+            '@oid' => (string) ($order_id ?? 'UNKNOWN'),
+          ]);
         } else {
-          $logger->debug('Order @oid has no payment method to clear.', ['@oid' => $order_id]);
+          $logger->debug('Order @oid has no payment method to clear.', [
+            '@oid' => (string) ($order_id ?? 'UNKNOWN'),
+          ]);
         }
       } else {
         $logger->debug('Order @oid skipped: State is @state (expected draft).', [
-          '@oid' => $order_id,
-          '@state' => $state,
+          '@oid' => (string) ($order_id ?? 'UNKNOWN'),
+          '@state' => (string) ($state ?? 'UNKNOWN'),
         ]);
       }
     } else if ($order) {
       $logger->info('Skipped clearing for Order @oid at step @step (Protected Step).', [
-        '@oid' => $order_id, 
-        '@step' => $step_id
+        '@oid' => (string) ($order_id ?? 'UNKNOWN'),
+        '@step' => (string) ($step_id ?? 'UNKNOWN'),
       ]);
     }
 
