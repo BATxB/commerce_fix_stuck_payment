@@ -1,0 +1,12 @@
+{
+  "name": "batxb/commerce_fix_stuck_payment",
+  "description": "Short module to fix NONCE errors when a CC entry was declined. Tested using Square. ",
+  "type": "drupal-module",
+  "license": "GPL-2.0-or-later",
+  "version": "1.0.1",
+  "require": {
+    "php": ">=8.1",
+    "drupal/core": "^11",
+    "drupal/commerce": "^3"
+  } 
+}
