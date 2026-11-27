@@ -64,7 +64,7 @@ class OrderClearSubscriber implements EventSubscriberInterface {
       $order->save();
       
       $this->loggerFactory->get('commerce_fix')
-        ->notice('Successfully cleared stale payment method for Order @id.', ['@id' => $order->id()]);
+        ->notice('Successfully cleared stale payment method for Order @id.', ['@id' => (string) ($order->id() ?? 'UNKNOWN')]);
     }
   }
 }
